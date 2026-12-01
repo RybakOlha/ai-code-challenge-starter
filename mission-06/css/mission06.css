@@ -58,3 +58,7 @@ progress { width: 100%; accent-color: var(--accent); }
 .expanded-guide details { padding: 16px; }
 .expanded-guide p { line-height: 1.65; margin-block: 12px; overflow-wrap: anywhere; }
 .expanded-guide summary { line-height: 1.5; }
+/* Accordion: closed by default */
+details:not([open]) > :not(summary) {
+  display: none !important;
+}
