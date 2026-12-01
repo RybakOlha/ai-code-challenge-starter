@@ -1,0 +1,55 @@
+body {
+  font: 16px/1.6 system-ui, sans-serif;
+  margin: 0;
+  background: #101827;
+  color: #e2e8f0;
+}
+main {
+  max-width: 760px;
+  margin: auto;
+  padding: 24px;
+}
+section {
+  border: 1px solid #475569;
+  border-radius: 16px;
+  padding: 20px;
+  margin-block: 16px;
+}
+button, select {
+  font: inherit;
+  padding: 10px 16px;
+  border: 1px solid #64748b;
+  border-radius: 8px;
+  background: #243449;
+  color: white;
+  cursor: pointer;
+}
+button:focus-visible, select:focus-visible {
+  outline: 3px solid #fbbf24;
+  outline-offset: 3px;
+}
+button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#signals button {
+  flex: 1;
+  min-height: 64px;
+}
+#signals button:nth-child(1) { background: #1d4ed8; }
+#signals button:nth-child(2) { background: #7e22ce; }
+#signals button:nth-child(3) { background: #92400e; }
+#signals button:nth-child(4) { background: #047857; }
+#signals button.active, #reaction.active {
+  outline: 4px solid white;
+  background: #15803d;
+}
+[hidden] { display: none !important; }
+#clock { font-size: 2rem; font-variant-numeric: tabular-nums; }
+
+a { color: #93c5fd; }

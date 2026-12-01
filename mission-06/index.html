@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+
+<html data-theme="light" lang="uk">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>
+   NextLab · Mission 06
+  </title>
+<link href="css/style.css" rel="stylesheet"/>
+<link href="css/mission06.css" rel="stylesheet"/>
+<script defer="" src="js/app.js">
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">
+   До змісту
+  </a>
+<header class="site-header">
+<div class="container header-inner">
+<div class="brand-wrap">
+<a class="brand" href="../index.html">
+      ◈ NextLab
+     </a>
+<span class="tag">
+      AI Code Challenge · Mission 06
+     </span>
+</div>
+<button id="theme">
+     Денна / нічна
+    </button>
+<button id="teacher">
+     Режим учителя
+    </button>
+</div>
+</header>
+<main class="container mission-layout" id="main">
+<aside class="timeline">
+<h2>
+     Етапи місії
+    </h2>
+<nav aria-label="Етапи" class="step-nav">
+<a class="step-link" href="#stage1">
+      1. THE SYSTEM IS BROKEN · 10 хв
+     </a>
+<a class="step-link" href="#stage2">
+      2. INSIDE THE GAME ENGINE · 20 хв
+     </a>
+<a class="step-link" href="#stage3">
+      3. HUMAN CODE ONLY · 15 хв
+     </a>
+<a class="step-link" href="#stage4">
+      4. BUILD WITH AI · 25 хв
+     </a>
+<a class="step-link" href="#stage5">
+      5. BREAK THE SYSTEM · 15 хв
+     </a>
+<a class="step-link" href="#stage6">
+      6. ACCESS GRANTED · 5 хв
+     </a>
+</nav>
+<p>
+     Прогрес:
+     <output id="progress">
+      0%
+     </output>
+</p>
+<progress id="progress-bar" max="6" value="0">
+</progress>
+<p id="save-status" role="status">
+     Автозбереження
+    </p>
+</aside>
+<div class="mission-content">
+<header class="hero">
+<p class="eyebrow">
+      МІСІЯ 06 · 11 КЛАС · 90 ХВ
+     </p>
+<h1>
+      System Lockdown
+     </h1>
+<p>
+      Цифровий квест: від алгоритму до ігрового рушія. Memory → Logic → Reaction.
+     </p>
+</header>
+<section aria-labelledby="brief-title" class="stage">
+<h2 id="brief-title">
+      Твоя місія: відновити доступ до лабораторії
+     </h2>
+<p>
+      У NextLab стався збій. Три протоколи безпеки заблокували систему. Спочатку ти гравець, потім розробник і тестувальник. Твій продукт — виправлена гра, а не просто відповіді на цій сторінці.
+     </p>
+<h3>
+      Правила гри
+     </h3>
+<ol>
+<li>
+       Натисни START. На всі три протоколи є 90 секунд.
+      </li>
+<li>
+       Memory: запам’ятай п’ять сигналів і натисни відповідні кнопки в тому самому порядку. Наприклад, 0, 2, 1, 0, 3.
+      </li>
+<li>
+       Logic: вибери наступне число. Наприклад, 3, 7, 11, ? — відповідь 15.
+      </li>
+<li>
+       Reaction: дочекайся напису НАТИСКАЙ і натисни кнопку. Завчасне натискання — помилка. Швидкість не оцінюється.
+      </li>
+<li>
+       Правильна відповідь відкриває наступний рівень автоматично. Помилка повторює поточний рівень з новим завданням. Третя помилка або вичерпання часу — GAME OVER. Успіх усіх трьох — ACCESS GRANTED.
+      </li>
+<li>
+       RESET повертає гру до початкового стану. Режим 10 секунд призначений лише для тесту часу.
+      </li>
+</ol>
+<h3>
+      Спробуй еталонну поведінку
+     </h3>
+<p>
+      Демонстрація не потребує встановлення. Пройди всі три рівні або спробуй помилитися. Потім порівняй із проблемною версією. Код демонстрації доступний браузеру, але не використовуй його як готове рішення.
+     </p>
+<iframe class="game-demo" loading="lazy" src="demo/index.html" title="Демонстрація трьох протоколів System Lockdown">
+</iframe>
+<p>
+<a href="demo/index.html" rel="noopener" target="_blank">
+       Відкрити демонстрацію в окремій вкладці
+      </a>
+</p>
+<h3>
+      Що вже готово, а що потрібно зробити
+     </h3>
+<p>
+      HTML і CSS, генерація сигналів та числових задач готові. Самостійно напиши checkSequence() у js/logic.js. З агентом виправ js/game.js та js/app.js; за потреби досліди js/reaction.js. Не переписуй дизайн і готові алгоритми.
+     </p>
+<p>
+      Результат: робоча гра, 8 тестів алгоритму, протокол тестування, Git-коміти та звіт JSON/Markdown.
+     </p>
+</section>
+<aside hidden="" id="teacher-panel">
+<h2>
+      Режим учителя
+     </h2>
+<p>
+      Демонструйте дефекти, не показуючи еталон. Перевіряйте самостійну функцію до запуску агента. Оцінюйте код, фактичні тести, коміти та пояснення. Еталон зберігається окремо від учнівської сторінки.
+     </p>
+</aside>
+<section class="stage" id="stage1">
+<h2>
+      01. THE SYSTEM IS BROKEN
+     </h2>
+<p class="eyebrow">
+      10 хв
+     </p>
+<div class="learning-block">
+<h3>
+       Навчальна карта етапу
+      </h3>
+<p>
+<strong>
+        Застосовуєш:
+       </strong>
+       HTML/CSS, події, VS Code, Git.
+      </p>
+<p>
+<strong>
+        Опануєш:
+       </strong>
+       Функціональні вимоги, відтворення дефекту.
+      </p>
+<p>
+<strong>
+        Що робити:
+       </strong>
+       Спочатку пройди демонстрацію. У проблемній грі натисни START, відтвори сигнали, перевір NEXT LEVEL. Через 5 секунд повтори START; порівняй час. У режимі 10 секунд дочекайся нуля. Для кожної перевірки запиши дію, фактичний і очікуваний результат. Не ремонтуй код.
+      </p>
+<p>
+<strong>
+        Очікуваний результат:
+       </strong>
+       Три відтворювані дефекти та правила гри.
+      </p>
+</div><section aria-label="Детальна інструкція" class="expanded-guide"><h3>Детальна інструкція: виконуй послідовно</h3><details open=""><summary>1. Спочатку стань гравцем</summary><p><strong>Що саме робити: </strong>Відкрий демонстрацію над цим етапом. Натисни START. Під час Memory не натискай кнопки, доки система показує сигнали. Запам’ятай їх порядок (можна записати для навчального проходження). Введи п’ять сигналів. На Logic знайди різницю між сусідніми числами та додай її до останнього числа. На Reaction дочекайся напису НАТИСКАЙ. Перевір, що після успіху з’являється ACCESS GRANTED.</p><p><strong>Які знання застосовуєш: </strong>Події click, зміна DOM, умови. Тут ти спостерігаєш поведінку, а не пишеш код.</p></details><details open=""><summary>2. Підготуй робочу копію</summary><p><strong>Що саме робити: </strong>Завантаж стартовий ZIP, розпакуй його в окрему теку. У VS Code вибери File → Open Folder і відкрий саме теку з index.html. Відкрий Terminal → New Terminal. Запусти python -m http.server 8000 (або python3 -m http.server 8000, якщо команда python недоступна). У браузері відкрий http://localhost:8000/. Не редагуй DEMO: усі зміни роби у своїй копії STARTER. Якщо Git ще не налаштовано, створи локальний репозиторій командою git init, потім git add . та git commit -m "chore: starter baseline".</p><p><strong>Які знання застосовуєш: </strong>Файлова структура вебпроєкту, локальний сервер, Git. Коміт дозволяє порівняти початковий і виправлений код.</p></details><details open=""><summary>3. Знайди три дефекти</summary><p><strong>Що саме робити: </strong>Починай кожну перевірку з RESET. Перевір повторний START через 5 секунд: запиши час до та після. Перевір NEXT LEVEL, не вводячи сигнали: чи змінився рівень? Встанови 10 секунд, натисни START і дочекайся нуля: чи завершилася гра? Додатково введи правильну послідовність Memory. Не виправляй нічого.</p><p><strong>Які знання застосовуєш: </strong>Функціональна вимога — правило правильної роботи. Дефект — розбіжність між правилом і фактом.</p></details><details open=""><summary>4. Заповни звіт</summary><p><strong>Що саме робити: </strong>У трьох полях нижче запиши окремі дефекти. Формат: початковий стан → дії → фактичний результат → очікуваний результат. Наприклад, для умовного дефекту: натиснув кнопку збереження, повідомлення не з’явилося, очікував підтвердження. Для гри використовуй лише власні спостереження. У полі правил сформулюй умови перемоги, поразки, повтору рівня та RESET.</p><p><strong>Які знання застосовуєш: </strong>Точний опис дефекту дозволяє іншому розробнику його відтворити.</p></details></section>
+<p>
+      Твоя роль — розробник ігрового рушія. 90 секунд — ліміт одного проходження гри, а не час на ремонт коду.
+     </p>
+<h3>
+      1. Запусти стартову версію
+     </h3>
+<p>
+<a href="starter/index.html" rel="noopener" target="_blank">
+       Відкрити проблемну гру
+      </a>
+      ·
+      <a download="" href="starter/System_Lockdown_Starter.zip">
+       Завантажити стартовий ZIP
+      </a>
+</p>
+<p>
+      Розпакуй архів, відкрий теку у VS Code через File → Open Folder. У терміналі виконай:
+     </p>
+<pre><code>python -m http.server 8000</code></pre>
+<p>
+      Відкрий
+      <a href="http://localhost:8000/" rel="noopener" target="_blank">
+       localhost:8000
+      </a>
+      . Створи власний репозиторій або локальну гілку, зафіксуй стартовий стан Git. Перевір подвійний START, NEXT LEVEL, завершення часу (режим 10 с), передчасний сигнал і RESET. Не виправляй код до етапу 03.
+     </p>
+<label for="defect1">
+      Дефект 1: дія → фактична поведінка → очікувана
+     </label>
+<textarea data-save="" id="defect1" rows="3"></textarea>
+<label for="defect2">
+      Дефект 2: дія → фактична поведінка → очікувана
+     </label>
+<textarea data-save="" id="defect2" rows="3"></textarea>
+<label for="defect3">
+      Дефект 3: дія → фактична поведінка → очікувана
+     </label>
+<textarea data-save="" id="defect3" rows="3"></textarea>
+<label for="rules">
+      Сформулюй правила: час, помилки, порядок рівнів, завершення та перезапуск.
+     </label>
+<textarea data-save="" id="rules" rows="3"></textarea>
+<label class="done">
+<input data-save="" id="done1" type="checkbox"/>
+      Етап завершено
+     </label>
+</section>
+<section class="stage" id="stage2">
+<h2>
+      02. INSIDE THE GAME ENGINE
+     </h2>
+<p class="eyebrow">
+      20 хв
+     </p>
+<div class="learning-block">
+<h3>
+       Навчальна карта етапу
+      </h3>
+<p>
+<strong>
+        Застосовуєш:
+       </strong>
+       Змінні, масиви, об’єкти, функції, DOM, умови.
+      </p>
+<p>
+<strong>
+        Опануєш:
+       </strong>
+       Стан, setTimeout/clearTimeout, setInterval/clearInterval, performance.now(), захисні перевірки.
+      </p>
+<p>
+<strong>
+        Що робити:
+       </strong>
+       Відкрий блоки A–F по черзі. Для A простеж idle → playing → won/lost; для B встав приклад у Console і порівняй прогноз; для C натисни START, STOP, RESET; для D згенеруй три масиви; для E виконай три вимірювання; для F знайди в game.js та app.js місця, де потрібно перевіряти стан.
+      </p>
+<p>
+<strong>
+        Очікуваний результат:
+       </strong>
+       Заповнені спостереження; пояснення зв’язку кожного механізму з грою.
+      </p>
+</div><section aria-label="Детальна інструкція" class="expanded-guide"><h3>Детальна інструкція: виконуй послідовно</h3><details><summary>A. Прочитай стан гри</summary><p><strong>Що саме робити: </strong>Відкрий js/game.js і знайди const state. Простеж значення status, level, phase, mistakes. Уяви: гравець запустив гру, перебуває на Memory і ще дивиться сигнали. Які значення мають ці поля? Порівняй з функціями start(), enterLevel() і startMemory() у js/memory.js. У полі A поясни, чому після won не можна зараховувати нову помилку.</p><p><strong>Які знання застосовуєш: </strong>Об’єкти, властивості, рядки, умови. State — набір даних, що описує поточну ситуацію; status описує всю гру, phase — дію всередині рівня.</p></details><details><summary>B. Досліди відкладену дію</summary><p><strong>Що саме робити: </strong>Відкрий DevTools (F12 або Ctrl+Shift+I, на Mac Cmd+Option+I), вкладку Console. Спочатку спрогнозуй порядок трьох повідомлень у прикладі B. Виконай його, дочекайся SIGNAL і запиши реальний порядок. Знайди later() та cancelPending() у game.js. Поясни, навіщо зберігати ідентифікатор затримки.</p><p><strong>Які знання застосовуєш: </strong>Функції та callback. setTimeout планує одноразову дію; clearTimeout скасовує її. Set зберігає унікальні ідентифікатори.</p></details><details><summary>C. Досліди таймер</summary><p><strong>Що саме робити: </strong>У блоці C натисни START, зачекай 3 секунди, натисни STOP. Запиши залишок. Зачекай ще 2 секунди: він не має змінитися. Натисни START двічі, потім RESET. Поясни, чому два незалежні інтервали можуть змінювати один лічильник двічі. Знайди deadline і tick() у game.js.</p><p><strong>Які знання застосовуєш: </strong>setInterval повторює виклик; clearInterval припиняє його. deadline — момент завершення, а не кількість викликів. Різниця deadline і performance.now() дає залишок у мілісекундах; ділення на 1000 переводить у секунди.</p></details><details><summary>D. Досліди генерацію</summary><p><strong>Що саме робити: </strong>Тричі натисни кнопку генерації у блоці D. Запиши три отримані масиви. Перевір довжину та діапазон кожного елемента. Поясни, чому повтори дозволені і чому число 4 не з’являється. Знайди аналогічний вираз у memory.js.</p><p><strong>Які знання застосовуєш: </strong>Масиви, цикли, push; Math.random(), Math.floor(), Array.from(). Множення випадкового числа з діапазону [0,1) на 4 і округлення вниз дає 0–3.</p></details><details><summary>E. Виміряй реакцію</summary><p><strong>Що саме робити: </strong>У блоці E почни експеримент. Не натискай ЧЕКАЙ. Після НАТИСКАЙ натисни кнопку та запиши час. Повтори тричі. Окремо спробуй натиснути завчасно. Поясни, які два моменти часу треба відняти.</p><p><strong>Які знання застосовуєш: </strong>performance.now() вимірює час у мілісекундах від часової точки відліку браузера. Різниця двох вимірів — тривалість; швидкість реакції не оцінюється.</p></details><details><summary>F. Знайди захисні перевірки</summary><p><strong>Що саме робити: </strong>Прочитай isPlaying() у game.js та обробники click у app.js. Знайди перевірки статусу, рівня та фази. Назви три ситуації, коли функція має припинити роботу: наприклад, натискання сигналу під час демонстрації. Запиши назви функцій або обробників і поясни, яку дію вони блокують.</p><p><strong>Які знання застосовуєш: </strong>if, !==, ||, return. Guard clause — ранній вихід із функції, якщо дія недозволена.</p></details></section>
+<details>
+<summary>
+       A. Стан гри
+      </summary>
+<p>
+       У game.js об’єкт state зберігає status, level, phase, mistakes. status описує всю гру, phase — поточну дію рівня.
+      </p>
+<p>
+       Стан визначає дозволені дії. idle → playing → won або lost. RESET повертає idle. Після завершення ігрові дії заборонені.
+      </p>
+<pre><code>const gameState = {
+  status: 'idle',
+  currentLevel: 1,
+  timeLeft: 90,
+  mistakes: 0
+};</code></pre>
+<p>
+       Чому не можна перейти з won у lost без нової гри?
+      </p>
+</details>
+<details>
+<summary>
+       B. Одноразова затримка
+      </summary>
+<p>
+       later() використовує setTimeout; Set pending зберігає ідентифікатори затримок. add додає, delete видаляє, clear очищує набір. Це дозволяє скасувати старі сигнали.
+      </p>
+<p>
+       setTimeout планує один виклик, не блокує наступні інструкції. clearTimeout скасовує його.
+      </p>
+<pre><code>console.log('START');
+setTimeout(() =&gt; {
+  console.log('SIGNAL');
+}, 2000);
+console.log('WAITING');</code></pre>
+<label for="prediction">
+       Спрогнозуй порядок, виконай код у Console та запиши фактичний результат.
+      </label>
+<textarea data-save="" id="prediction" rows="3"></textarea>
+</details>
+<details>
+<summary>
+       C. Повторюваний таймер
+      </summary>
+<p>
+       deadline — кінцевий момент гри. Залишок часу = deadline − performance.now(); Math.ceil округлює секунди вгору.
+      </p>
+<p>
+       setInterval планує повторні виклики; clearInterval зупиняє їх. Інтервал не гарантує точного часу: у грі використовуємо кінцевий момент performance.now().
+      </p>
+<pre><code>let timeLeft = 3;
+const timerId = setInterval(() =&gt; {
+  timeLeft -= 1;
+  console.log(timeLeft);
+  if (timeLeft &lt;= 0) clearInterval(timerId);
+}, 1000);</code></pre>
+<p>
+<output id="lab-clock">
+        15
+       </output>
+       с
+      </p>
+<button id="lab-start">
+       START
+      </button>
+<button id="lab-stop">
+       STOP
+      </button>
+<button id="lab-reset">
+       RESET
+      </button>
+<label for="timer-observation">
+       Що відбудеться, якщо запустити два інтервали?
+      </label>
+<textarea data-save="" id="timer-observation" rows="3"></textarea>
+</details>
+<details>
+<summary>
+       D. Випадковість
+      </summary>
+<p>
+       Array.from створює масив заданої довжини, а функція для кожного елемента генерує число.
+      </p>
+<p>
+       Math.random() повертає число від 0 включно до 1 невключно. Math.floor округлює вниз.
+      </p>
+<pre><code>const sequence = [];
+for (let i = 0; i &lt; 5; i += 1) {
+  sequence.push(Math.floor(Math.random() * 4));
+}</code></pre>
+<button id="random">
+       Згенерувати 5 сигналів
+      </button>
+<output id="random-result">
+</output>
+<label for="random-explain">
+       Чому сигнал 4 неможливий?
+      </label>
+<textarea data-save="" id="random-explain" rows="3"></textarea>
+</details>
+<details>
+<summary>
+       E. Час реакції
+      </summary>
+<p>
+       performance.now() вимірює час у мілісекундах. Різниця між двома вимірами — тривалість дії.
+      </p>
+<pre><code>const startTime = performance.now();
+// Після натискання:
+const reactionTime = performance.now() - startTime;</code></pre>
+<button id="reaction-lab">
+       Почати експеримент
+      </button>
+<p id="reaction-note" role="status">
+       Дочекайся напису НАТИСКАЙ.
+      </p>
+<label for="reaction-results">
+       Запиши три результати та поясни алгоритм. Швидкість реакції не оцінюється.
+      </label>
+<textarea data-save="" id="reaction-results" rows="3"></textarea>
+</details>
+<details>
+<summary>
+       F. Захисні перевірки
+      </summary>
+<p>
+       Перевірка Array.isArray(value) повертає true для масиву. Вона потрібна перед зверненням до length, бо null не має цієї властивості.
+      </p>
+<p>
+       Guard clause припиняє виконання, якщо дія недозволена.
+      </p>
+<pre><code>if (gameState.status !== 'playing') {
+  return;
+}</code></pre>
+<label for="guards">
+       Назви три місця, де потрібні захисні перевірки.
+      </label>
+<textarea data-save="" id="guards" rows="3"></textarea>
+</details>
+<label class="done">
+<input data-save="" id="done2" type="checkbox"/>
+      Етап завершено
+     </label>
+</section>
+<section class="stage" id="stage3">
+<h2>
+      03. HUMAN CODE ONLY
+     </h2>
+<p class="eyebrow">
+      15 хв
+     </p>
+<div class="learning-block">
+<h3>
+       Навчальна карта етапу
+      </h3>
+<p>
+<strong>
+        Застосовуєш:
+       </strong>
+       Масиви, індекси, цикли, return, ===, логічні оператори.
+      </p>
+<p>
+<strong>
+        Опануєш:
+       </strong>
+       Array.isArray(), валідація аргументів, граничні випадки, автоматизований тест.
+      </p>
+<p>
+<strong>
+        Що робити:
+       </strong>
+       Без ШІ відкрий js/logic.js. Спочатку перевір тип обох аргументів, непорожність і довжину; потім порівняй елементи за індексами. Поверни true лише якщо всі умови виконано. Збережи файл, онови сторінку tests/ і виправ власний код до 8/8 PASS.
+      </p>
+<p>
+<strong>
+        Очікуваний результат:
+       </strong>
+       Самостійна функція, 8/8 PASS, коміт і пояснення алгоритму.
+      </p>
+</div><section aria-label="Детальна інструкція" class="expanded-guide"><h3>Детальна інструкція: виконуй послідовно</h3><details><summary>1. Зрозумій контракт функції</summary><p><strong>Що саме робити: </strong>У js/logic.js є checkSequence(expected, actual). expected — сигнали системи, actual — натискання гравця. Функція повертає лише true або false. Наприклад, [0,2,1] та [0,2,1] мають дати true; [0,2,1] та [0,1,2] — false. Функція не повинна змінювати масиви чи інтерфейс.</p><p><strong>Які знання застосовуєш: </strong>Аргументи, return, масиви, індекси. Порівняння масивів через === перевіряє ідентичність об’єктів, а не їхній вміст.</p></details><details><summary>2. Склади алгоритм без ШІ</summary><p><strong>Що саме робити: </strong>Вимкни ШІ-автодоповнення. Спочатку опиши алгоритм у полі нижче: перевір типи аргументів, потім непорожність, однакову довжину, після цього відповідні елементи. Подумай, де треба повертати false, а де true. Не звертайся до length до перевірки типу.</p><p><strong>Які знання застосовуєш: </strong>Array.isArray(), length, цикл for, строга рівність ===. Валідація запобігає помилці при null.</p></details><details><summary>3. Напиши і перевір код</summary><p><strong>Що саме робити: </strong>Заміни заглушку в logic.js власним алгоритмом. Збережи файл. Відкрий http://localhost:8000/tests/ у браузері. H01–H08 перевіряють однакові масиви, перестановку, коротший і довший масиви, повтори, різні типи, порожні масиви та null. Якщо тест FAIL, прочитай очікуваний і фактичний результат, виправ функцію і онови сторінку. Не змінюй тести.</p><p><strong>Які знання застосовуєш: </strong>Автоматизований тест викликає функцію з відомими аргументами та порівнює результат з очікуванням.</p></details><details><summary>4. Зафіксуй власну роботу</summary><p><strong>Що саме робити: </strong>Запиши результати всіх восьми тестів. У терміналі виконай git add js/logic.js та git commit -m "feat: implement sequence validation". Командою git log -1 --oneline отримай SHA. У журналі поясни, чому обрав свій алгоритм і як довів його правильність.</p><p><strong>Які знання застосовуєш: </strong>Git-коміт фіксує власний внесок до роботи агента.</p></details></section>
+<p>
+      Вимкни автодоповнення ШІ. Відкрий js/logic.js. Реалізуй функцію самостійно: два непорожні масиви однакової довжини, відповідні елементи строго рівні. Інакше false.
+     </p>
+<pre><code>function checkSequence(expected, actual) {
+  // TODO
+  return false;
+}</code></pre>
+<label for="algorithm">
+      Опиши алгоритм власними словами перед написанням коду.
+     </label>
+<textarea data-save="" id="algorithm" rows="3"></textarea>
+<p>
+      Виконай
+      <a href="http://localhost:8000/tests/" rel="noopener" target="_blank">
+       локальні тести H01–H08
+      </a>
+      . Перевір однакові масиви, перестановку, різну довжину, повтори, різні типи, порожні масиви та null.
+     </p>
+<label for="human-tests">
+      Запиши фактичні результати H01–H08 (або встав протокол).
+     </label>
+<textarea data-save="" id="human-tests" rows="3"></textarea>
+<label for="commit1">
+      Коміт feat: implement sequence validation — SHA або посилання
+     </label>
+<textarea data-save="" id="commit1" rows="3"></textarea>
+<label for="decision1">
+      Рішення 1: проблема, рішення, причина, джерело, тест.
+     </label>
+<textarea data-save="" id="decision1" rows="3"></textarea>
+<label class="done">
+<input data-save="" id="done3" type="checkbox"/>
+      Етап завершено
+     </label>
+</section>
+<section class="stage" id="stage4">
+<h2>
+      04. BUILD WITH AI
+     </h2>
+<p class="eyebrow">
+      25 хв
+     </p>
+<div class="learning-block">
+<h3>
+       Навчальна карта етапу
+      </h3>
+<p>
+<strong>
+        Застосовуєш:
+       </strong>
+       Функції, події, DOM, об’єкти, умови, Git diff, промпти.
+      </p>
+<p>
+<strong>
+        Опануєш:
+       </strong>
+       Життєвий цикл гри, deadline, Set для ідентифікаторів затримок, контроль змін агента.
+      </p>
+<p>
+<strong>
+        Що робити:
+       </strong>
+       У Copilot відкрий теку стартового проєкту. ASK: отримай діагноз без змін. PLAN: погодь порядок ремонту. AGENT: застосовуй промпти 03–05 по одному, після кожного переглянь diff і перевір гру. Не дозволяй змінювати logic.js.
+      </p>
+<p>
+<strong>
+        Очікуваний результат:
+       </strong>
+       Гра проходиться за правилами; самостійна функція збережена; коміт та журнал рішень.
+      </p>
+</div><section aria-label="Детальна інструкція" class="expanded-guide"><h3>Детальна інструкція: виконуй послідовно</h3><details><summary>1. ASK — спочатку діагностика</summary><p><strong>Що саме робити: </strong>Відкрий Copilot Chat у VS Code з робочою текою STARTER. Обери Ask, якщо доступно, або явно заборони редагування. Скопіюй промпт 01. Після відповіді відкрий названі функції. Наприклад, у start() знайди створення setInterval, а в isPlaying() — перевірку deadline. Підтвердь дві причини власним читанням коду.</p><p><strong>Які знання застосовуєш: </strong>Читання функцій, умов і подій. Відповідь ШІ є гіпотезою, а не доказом.</p></details><details><summary>2. PLAN — погодь план</summary><p><strong>Що саме робити: </strong>Надішли промпт 02. Перевір, чи план охоплює таймер, NEXT LEVEL, завершення, RESET і передчасне натискання. Переконайся, що logic.js, HTML/CSS і генерація завдань залишаються незмінними. Запиши план і обмеження.</p><p><strong>Які знання застосовуєш: </strong>Декомпозиція задачі, залежності між функціями, критерії приймання.</p></details><details><summary>3. AGENT — ремонт трьома кроками</summary><p><strong>Що саме робити: </strong>Надішли промпт 03, дозволь лише погоджені зміни. Перевір повторний START і завершення за 10 секунд. Потім промпт 04: перевір, що NEXT LEVEL не обходить Memory, а правильні відповіді відкривають наступний рівень. Нарешті промпт 05: перевір раннє натискання, правильний сигнал та RESET під час очікування. Після кожного кроку збережи файли й онови браузер. Якщо тест не проходить, не переходь далі: повідом агенту факт та очікування.</p><p><strong>Які знання застосовуєш: </strong>setInterval/clearInterval, setTimeout/clearTimeout, state, guard clauses, performance.now().</p></details><details><summary>4. Контролюй зміни</summary><p><strong>Що саме робити: </strong>У Source Control VS Code натисни змінений файл, щоб побачити diff: вилучені та додані рядки. Або виконай git diff та git diff -- js/logic.js. Остання команда не повинна показувати змін після твого коміту. Якщо агент змінив зайве, попроси повернути лише непогоджені зміни. Повтори H01–H08. Зафіксуй назви змінених функцій, причину прийняття рішення та результат тесту. Створи коміт погоджених змін.</p><p><strong>Які знання застосовуєш: </strong>Git diff, контроль версій, регресійне тестування. Не приймай код, якого не можеш пояснити.</p></details></section>
+<h3>
+      ASK · 5 хв
+     </h3>
+<details>
+<summary>
+       Промпт 01
+      </summary>
+<p class="prompt">
+       Проаналізуй System Lockdown без змін файлів. Знайди стан, таймери, переходи, причини повторного START, пропуску рівнів та продовження після часу. Для кожної проблеми зазнач файл, функцію, причину, тест. Не змінюй checkSequence().
+      </p>
+<button data-copy="" type="button">
+       Копіювати промпт
+      </button>
+</details>
+<label for="ask">
+      Які дві проблеми ти підтвердив у коді?
+     </label>
+<textarea data-save="" id="ask" rows="3"></textarea>
+<h3>
+      PLAN · 5 хв
+     </h3>
+<details>
+<summary>
+       Промпт 02
+      </summary>
+<p class="prompt">
+       Склади план: один таймер, послідовні рівні, поразка після 90 секунд або трьох помилок, скасування всіх затримок при RESET і завершенні, передчасний сигнал. Не змінюй код до погодження. Для кожного кроку файл, ризик, тест. Збережи HTML, CSS, checkSequence().
+      </p>
+<button data-copy="" type="button">
+       Копіювати промпт
+      </button>
+</details>
+<label for="plan">
+      Погоджений план і обмеження
+     </label>
+<textarea data-save="" id="plan" rows="3"></textarea>
+<h3>
+      AGENT · 15 хв
+     </h3>
+<details>
+<summary>
+       Промпт 03 · Game Engine
+      </summary>
+<p class="prompt">
+       Виправ game.js: один таймер, захист START, завершення після часу або трьох помилок, очищення всіх таймерів. Не змінюй checkSequence(), дизайн та алгоритми рівнів.
+      </p>
+<button data-copy="" type="button">
+       Копіювати промпт
+      </button>
+</details>
+<details>
+<summary>
+       Промпт 04 · Level Management
+      </summary>
+<p class="prompt">
+       Виправ переходи Memory → Logic → Reaction. Заборони NEXT LEVEL без успішного проходження. Використовуй checkSequence() без змін. Після третього рівня won; після завершення дії заблоковано.
+      </p>
+<button data-copy="" type="button">
+       Копіювати промпт
+      </button>
+</details>
+<details>
+<summary>
+       Промпт 05 · Reaction
+      </summary>
+<p class="prompt">
+       Виправ передчасне натискання: одна помилка, скасування старого сигналу, повтор протоколу якщо гра триває. Затримка 1500–3500 мс. Вимірюй performance.now(). Після RESET або завершення старий сигнал не активується. Не змінюй інші рівні.
+      </p>
+<button data-copy="" type="button">
+       Копіювати промпт
+      </button>
+</details>
+<label for="diff">
+      Які функції змінив агент? Як перевірив незмінність checkSequence() та ризик?
+     </label>
+<textarea data-save="" id="diff" rows="3"></textarea>
+<label for="commit2">
+      Коміт реалізації — SHA або посилання
+     </label>
+<textarea data-save="" id="commit2" rows="3"></textarea>
+<label for="decision2">
+      Рішення 2: проблема, рішення агента, причина прийняття/зміни, джерело, тест.
+     </label>
+<textarea data-save="" id="decision2" rows="3"></textarea>
+<label class="done">
+<input data-save="" id="done4" type="checkbox"/>
+      Етап завершено
+     </label>
+</section>
+<section class="stage" id="stage5">
+<h2>
+      05. BREAK THE SYSTEM
+     </h2>
+<p class="eyebrow">
+      15 хв
+     </p>
+<div class="learning-block">
+<h3>
+       Навчальна карта етапу
+      </h3>
+<p>
+<strong>
+        Застосовуєш:
+       </strong>
+       Умови, події, алгоритми, DevTools.
+      </p>
+<p>
+<strong>
+        Опануєш:
+       </strong>
+       Негативні, граничні та регресійні тести.
+      </p>
+<p>
+<strong>
+        Що робити:
+       </strong>
+       Обміняйся грою з однокласником або тестуй власну. Виконуй сценарії нижче, записуй фактичні дані й статус. Після виправлення повтори невдалий тест та H01–H08. Якщо часу бракує, познач невиконані тести чесно.
+      </p>
+<p>
+<strong>
+        Очікуваний результат:
+       </strong>
+       Протокол тестування з доказами та переліком залишкових дефектів.
+      </p>
+</div><section aria-label="Детальна інструкція" class="expanded-guide"><h3>Детальна інструкція: виконуй послідовно</h3><details><summary>1. Підготуй тестування</summary><p><strong>Що саме робити: </strong>Відкрий виправлену гру. За можливості обміняйся посиланням або робочою копією з однокласником. Перед незалежним сценарієм натискай RESET. Для G09 використовуй 10 секунд; для решти — 90 секунд.</p><p><strong>Які знання застосовуєш: </strong>Початкові умови тесту забезпечують відтворюваність.</p></details><details><summary>2. Виконай сценарії G01–G12</summary><p><strong>Що саме робити: </strong>Читай кожну картку нижче: спочатку виконай дії, потім порівняй поведінку з очікуванням. Для G06–G07 спершу пройди Memory і Logic. Для G10 використай завершену гру після G09; для G12 почни нову гру після завершення. Записуй числа, статуси та назви рівнів, а не просто «працює». Обери Pass лише за збігу факту з очікуванням, Fail — за розбіжності, Не виконано — якщо не перевіряв.</p><p><strong>Які знання застосовуєш: </strong>Позитивні тести перевіряють дозволені дії, негативні — недозволені, граничні — нуль часу або третю помилку.</p></details><details><summary>3. Виправ і перевір повторно</summary><p><strong>Що саме робити: </strong>Якщо є Fail, запиши початковий стан, дії, факт та очікування. Використай промпт 06 з власними даними. Після мінімального виправлення повтори невдалий сценарій і H01–H08; перевір також пов’язані сценарії. Якщо часу бракує, залиш невиконані тести позначеними чесно і заверш їх удома.</p><p><strong>Які знання застосовуєш: </strong>Регресійне тестування перевіряє, чи не зламало виправлення те, що вже працювало.</p></details></section>
+<p>
+      Обміняйся грою з однокласником. Використовуй 10-секундний режим лише для перевірки завершення часу; для інших тестів — 90 секунд. Записуй конкретні спостереження, а не тільки очікування.
+     </p>
+<fieldset class="test">
+<legend>
+       G01. Повторний START
+      </legend>
+<p>
+       Дії: START → зачекай 5 с → повтори START. Запиши час до і після.
+      </p>
+<p>
+       Очікується: Один таймер
+      </p>
+<label for="g1-actual">
+       Фактичний результат
+      </label>
+<textarea data-save="" id="g1-actual" rows="3"></textarea>
+<label for="g1-status">
+       Статус
+      </label>
+<select data-save="" data-test="g1-actual" id="g1-status">
+<option value="notrun">
+        Не виконано
+       </option>
+<option value="pass">
+        Pass
+       </option>
+<option value="fail">
+        Fail
+       </option>
+</select>
+</fieldset>
+<fieldset class="test">
+<legend>
+       G02. Правильна послідовність
+      </legend>
+<p>
+       Дії: Запам’ятай 5 сигналів, введи їх правильно. Запиши послідовність і назву нового рівня.
+      </p>
+<p>
+       Очікується: Logic відкрито
+      </p>
+<label for="g2-actual">
+       Фактичний результат
+      </label>
+<textarea data-save="" id="g2-actual" rows="3"></textarea>
+<label for="g2-status">
+       Статус
+      </label>
+<select data-save="" data-test="g2-actual" id="g2-status">
+<option value="notrun">
+        Не виконано
+       </option>
+<option value="pass">
+        Pass
+       </option>
+<option value="fail">
+        Fail
+       </option>
+</select>
+</fieldset>
+<fieldset class="test">
+<legend>
+       G03. Неправильна послідовність
+      </legend>
+<p>
+       Дії: Введи 5 сигналів, змінивши один. Запиши лічильник помилок до і після.
+      </p>
+<p>
+       Очікується: Одна помилка
+      </p>
+<label for="g3-actual">
+       Фактичний результат
+      </label>
+<textarea data-save="" id="g3-actual" rows="3"></textarea>
+<label for="g3-status">
+       Статус
+      </label>
+<select data-save="" data-test="g3-actual" id="g3-status">
+<option value="notrun">
+        Не виконано
+       </option>
+<option value="pass">
+        Pass
+       </option>
+<option value="fail">
+        Fail
+       </option>
+</select>
+</fieldset>
+<fieldset class="test">
+<legend>
+       G04. Пропуск рівня
+      </legend>
+<p>
+       Дії: Під час Memory спробуй NEXT LEVEL, якщо кнопка доступна. Запиши стан кнопки та рівень.
+      </p>
+<p>
+       Очікується: Заблоковано
+      </p>
+<label for="g4-actual">
+       Фактичний результат
+      </label>
+<textarea data-save="" id="g4-actual" rows="3"></textarea>
+<label for="g4-status">
+       Статус
+      </label>
+<select data-save="" data-test="g4-actual" id="g4-status">
+<option value="notrun">
+        Не виконано
+       </option>
+<option value="pass">
+        Pass
+       </option>
+<option value="fail">
+        Fail
+       </option>
+</select>
+</fieldset>
+<fieldset class="test">
+<legend>
+       G05. Правильна відповідь Logic
+      </legend>
+<p>
+       Дії: Пройди Memory, обчисли наступне число та натисни відповідь. Запиши задачу і результат.
+      </p>
+<p>
+       Очікується: Reaction відкрито
+      </p>
+<label for="g5-actual">
+       Фактичний результат
+      </label>
+<textarea data-save="" id="g5-actual" rows="3"></textarea>
+<label for="g5-status">
+       Статус
+      </label>
+<select data-save="" data-test="g5-actual" id="g5-status">
+<option value="notrun">
+        Не виконано
+       </option>
+<option value="pass">
+        Pass
+       </option>
+<option value="fail">
+        Fail
+       </option>
+</select>
+</fieldset>
+<fieldset class="test">
+<legend>
+       G06. Передчасне натискання
+      </legend>
+<p>
+       Дії: Пройди до Reaction та натисни ЧЕКАЙ до сигналу. Запиши зміну лічильника.
+      </p>
+<p>
+       Очікується: Одна помилка
+      </p>
+<label for="g6-actual">
+       Фактичний результат
+      </label>
+<textarea data-save="" id="g6-actual" rows="3"></textarea>
+<label for="g6-status">
+       Статус
+      </label>
+<select data-save="" data-test="g6-actual" id="g6-status">
+<option value="notrun">
+        Не виконано
+       </option>
+<option value="pass">
+        Pass
+       </option>
+<option value="fail">
+        Fail
+       </option>
+</select>
+</fieldset>
+<fieldset class="test">
+<legend>
+       G07. Натискання після сигналу
+      </legend>
+<p>
+       Дії: Дочекайся НАТИСКАЙ і натисни. Запиши статус і час реакції.
+      </p>
+<p>
+       Очікується: Час реакції та перемога
+      </p>
+<label for="g7-actual">
+       Фактичний результат
+      </label>
+<textarea data-save="" id="g7-actual" rows="3"></textarea>
+<label for="g7-status">
+       Статус
+      </label>
+<select data-save="" data-test="g7-actual" id="g7-status">
+<option value="notrun">
+        Не виконано
+       </option>
+<option value="pass">
+        Pass
+       </option>
+<option value="fail">
+        Fail
+       </option>
+</select>
+</fieldset>
+<fieldset class="test">
+<legend>
+       G08. Три помилки
+      </legend>
+<p>
+       Дії: Тричі навмисно помились у Memory. Запиши лічильник та фінальний статус.
+      </p>
+<p>
+       Очікується: GAME OVER
+      </p>
+<label for="g8-actual">
+       Фактичний результат
+      </label>
+<textarea data-save="" id="g8-actual" rows="3"></textarea>
+<label for="g8-status">
+       Статус
+      </label>
+<select data-save="" data-test="g8-actual" id="g8-status">
+<option value="notrun">
+        Не виконано
+       </option>
+<option value="pass">
+        Pass
+       </option>
+<option value="fail">
+        Fail
+       </option>
+</select>
+</fieldset>
+<fieldset class="test">
+<legend>
+       G09. Вичерпано час
+      </legend>
+<p>
+       Дії: Обери 10 с, START, нічого не натискай до нуля. Запиши статус.
+      </p>
+<p>
+       Очікується: GAME OVER
+      </p>
+<label for="g9-actual">
+       Фактичний результат
+      </label>
+<textarea data-save="" id="g9-actual" rows="3"></textarea>
+<label for="g9-status">
+       Статус
+      </label>
+<select data-save="" data-test="g9-actual" id="g9-status">
+<option value="notrun">
+        Не виконано
+       </option>
+<option value="pass">
+        Pass
+       </option>
+<option value="fail">
+        Fail
+       </option>
+</select>
+</fieldset>
+<fieldset class="test">
+<legend>
+       G10. Дія після завершення
+      </legend>
+<p>
+       Дії: Після GAME OVER спробуй натиснути ігрові кнопки, не запускаючи нову гру. Запиши доступність і статус.
+      </p>
+<p>
+       Очікується: Стан незмінний
+      </p>
+<label for="g10-actual">
+       Фактичний результат
+      </label>
+<textarea data-save="" id="g10-actual" rows="3"></textarea>
+<label for="g10-status">
+       Статус
+      </label>
+<select data-save="" data-test="g10-actual" id="g10-status">
+<option value="notrun">
+        Не виконано
+       </option>
+<option value="pass">
+        Pass
+       </option>
+<option value="fail">
+        Fail
+       </option>
+</select>
+</fieldset>
+<fieldset class="test">
+<legend>
+       G11. RESET під час очікування
+      </legend>
+<p>
+       Дії: Під час показу Memory або очікування Reaction натисни RESET. Зачекай 4 с. Запиши, чи з’явився старий сигнал.
+      </p>
+<p>
+       Очікується: Старий сигнал не з’являється
+      </p>
+<label for="g11-actual">
+       Фактичний результат
+      </label>
+<textarea data-save="" id="g11-actual" rows="3"></textarea>
+<label for="g11-status">
+       Статус
+      </label>
+<select data-save="" data-test="g11-actual" id="g11-status">
+<option value="notrun">
+        Не виконано
+       </option>
+<option value="pass">
+        Pass
+       </option>
+<option value="fail">
+        Fail
+       </option>
+</select>
+</fieldset>
+<fieldset class="test">
+<legend>
+       G12. Нова гра
+      </legend>
+<p>
+       Дії: Після завершення натисни START. Запиши час, помилки та перший рівень.
+      </p>
+<p>
+       Очікується: Початковий стан
+      </p>
+<label for="g12-actual">
+       Фактичний результат
+      </label>
+<textarea data-save="" id="g12-actual" rows="3"></textarea>
+<label for="g12-status">
+       Статус
+      </label>
+<select data-save="" data-test="g12-actual" id="g12-status">
+<option value="notrun">
+        Не виконано
+       </option>
+<option value="pass">
+        Pass
+       </option>
+<option value="fail">
+        Fail
+       </option>
+</select>
+</fieldset>
+<label for="bug">
+      Дефект: дія, очікування, факт, причина, виправлення, повторний тест.
+     </label>
+<textarea data-save="" id="bug" rows="3"></textarea>
+<details>
+<summary>
+       Промпт 06 · Debugging
+      </summary>
+<p class="prompt">
+       Дія: [опис]. Очікування: [опис]. Факт: [опис]. Знайди причину, конкретну функцію, запропонуй мінімальне виправлення та повторний тест. Не змінюй checkSequence() та сторонні частини.
+      </p>
+<button data-copy="" type="button">
+       Копіювати промпт
+      </button>
+</details>
+<label for="commit3">
+      Коміт виправлення (або пояснення, якщо нових змін не було)
+     </label>
+<textarea data-save="" id="commit3" rows="3"></textarea>
+<label class="done">
+<input data-save="" id="done5" type="checkbox"/>
+      Етап завершено
+     </label>
+</section>
+<section class="stage" id="stage6">
+<h2>
+      06. ACCESS GRANTED
+     </h2>
+<p class="eyebrow">
+      5 хв
+     </p>
+<div class="learning-block">
+<h3>
+       Навчальна карта етапу
+      </h3>
+<p>
+<strong>
+        Застосовуєш:
+       </strong>
+       Git, GitHub, пояснення алгоритмів.
+      </p>
+<p>
+<strong>
+        Опануєш:
+       </strong>
+       Аргументація рішень, розмежування власного внеску та внеску ШІ.
+      </p>
+<p>
+<strong>
+        Що робити:
+       </strong>
+       Покажи робочу гру або останній підтверджений результат. Додай посилання на репозиторій, поясни власну функцію та одну зміну агента. Пройди самоперевірку, оціни роботу й експортуй JSON та Markdown.
+      </p>
+<p>
+<strong>
+        Очікуваний результат:
+       </strong>
+       Репозиторій і два файли звіту; публікація гри необов’язкова.
+      </p>
+</div><section aria-label="Детальна інструкція" class="expanded-guide"><h3>Детальна інструкція: виконуй послідовно</h3><details><summary>1. Підготуй докази</summary><p><strong>Що саме робити: </strong>Покажи останню робочу версію гри або чесно назви залишковий дефект. Додай ім’я, посилання на репозиторій, за наявності — на опубліковану гру. Якщо репозиторій ще локальний, опублікуй його за інструкцією попередньої місії або повідом учителя про стан.</p><p><strong>Які знання застосовуєш: </strong>Git, GitHub, демонстрація продукту.</p></details><details><summary>2. Поясни власний внесок</summary><p><strong>Що саме робити: </strong>У полях рефлексії поясни алгоритм checkSequence(), одну конкретну зміну агента та її перевірку. Назви найскладніший тест і наведи фактичний результат. Запропонуй застосування станів або таймерів у своєму випускному проєкті: наприклад, блокування повторного надсилання форми.</p><p><strong>Які знання застосовуєш: </strong>Аргументація рішення, перенесення знань у новий контекст.</p></details><details><summary>3. Збережи результат</summary><p><strong>Що саме робити: </strong>Виконай самоперевірку, натисни Перевірити, проаналізуй помилки. Оціни чотири критерії за реальними доказами. Познач етап завершеним після виконання. Натисни Експорт JSON та Експорт Markdown унизу сторінки. JSON потрібен для відновлення прогресу, Markdown — для читання звіту. Окремо збережи код: ці звіти не містять файлів гри.</p><p><strong>Які знання застосовуєш: </strong>JSON, локальне збереження, звітність і самооцінювання.</p></details></section>
+<label for="alias">
+      Ім’я та прізвище
+     </label>
+<textarea data-save="" id="alias" rows="3"></textarea>
+<label for="repo">
+      Посилання на репозиторій GitHub
+     </label>
+<textarea data-save="" id="repo" rows="3"></textarea>
+<label for="published">
+      Посилання на опубліковану гру (за наявності)
+     </label>
+<textarea data-save="" id="published" rows="3"></textarea>
+<label for="reflection1">
+      Як checkSequence визначає невідповідність?
+     </label>
+<textarea data-save="" id="reflection1" rows="3"></textarea>
+<label for="reflection2">
+      Яку функцію змінив агент і що ти перевірив?
+     </label>
+<textarea data-save="" id="reflection2" rows="3"></textarea>
+<label for="reflection3">
+      Який тест найскладніший? Наведи фактичні дані.
+     </label>
+<textarea data-save="" id="reflection3" rows="3"></textarea>
+<label for="reflection4">
+      Де використаєш таймери або стани у випускному проєкті?
+     </label>
+<textarea data-save="" id="reflection4" rows="3"></textarea>
+<h3>
+      Самоперевірка
+     </h3>
+<label for="q0">
+      Два setInterval без скасування?
+     </label>
+<select data-save="" id="q0">
+<option value="">
+       Обери відповідь
+      </option>
+<option value="0">
+       Один таймер
+      </option>
+<option value="1">
+       Два таймери
+      </option>
+<option value="2">
+       Помилка синтаксису
+      </option>
+</select>
+<label for="q1">
+      Що скасовує setTimeout?
+     </label>
+<select data-save="" id="q1">
+<option value="">
+       Обери відповідь
+      </option>
+<option value="0">
+       clearInterval
+      </option>
+<option value="1">
+       clearTimeout
+      </option>
+<option value="2">
+       resetTimeout
+      </option>
+</select>
+<label for="q2">
+      Навіщо перевіряти status?
+     </label>
+<select data-save="" id="q2">
+<option value="">
+       Обери відповідь
+      </option>
+<option value="0">
+       Змінити CSS
+      </option>
+<option value="1">
+       Випадкове число
+      </option>
+<option value="2">
+       Заблокувати недозволені дії
+      </option>
+</select>
+<label for="q3">
+      Чому [1,2] === [1,2] є false?
+     </label>
+<select data-save="" id="q3">
+<option value="">
+       Обери відповідь
+      </option>
+<option value="0">
+       Різні об’єкти
+      </option>
+<option value="1">
+       Немає масивів
+      </option>
+<option value="2">
+       Різна довжина
+      </option>
+</select>
+<label for="q4">
+      Для чого performance.now()?
+     </label>
+<select data-save="" id="q4">
+<option value="">
+       Обери відповідь
+      </option>
+<option value="0">
+       Колір
+      </option>
+<option value="1">
+       Вимірювання часу
+      </option>
+<option value="2">
+       Випадковість
+      </option>
+</select>
+<button id="quiz-check">
+      Перевірити
+     </button>
+<p id="quiz-result" role="status">
+</p>
+<h3>
+      Самооцінювання
+     </h3>
+<label for="k1">
+      К1. Самостійність
+     </label>
+<select data-save="" id="k1">
+<option>
+       0
+      </option>
+<option>
+       1
+      </option>
+<option>
+       2
+      </option>
+<option>
+       3
+      </option>
+</select>
+<label for="k2">
+      К2. Функціональність
+     </label>
+<select data-save="" id="k2">
+<option>
+       0
+      </option>
+<option>
+       1
+      </option>
+<option>
+       2
+      </option>
+<option>
+       3
+      </option>
+</select>
+<label for="k3">
+      К3. Тестування
+     </label>
+<select data-save="" id="k3">
+<option>
+       0
+      </option>
+<option>
+       1
+      </option>
+<option>
+       2
+      </option>
+<option>
+       3
+      </option>
+</select>
+<label for="k4">
+      К4. ШІ, Git, журнал
+     </label>
+<select data-save="" id="k4">
+<option>
+       0
+      </option>
+<option>
+       1
+      </option>
+<option>
+       2
+      </option>
+<option>
+       3
+      </option>
+</select>
+<p>
+      Разом:
+      <output id="score">
+       0
+      </output>
+      /12
+     </p>
+<p>
+      3 — повний підтверджений результат; 2 — часткові недоліки; 1 — фрагментарний результат; 0 — відсутній. Додатковий виклик: четвертий протокол або рівні складності.
+     </p>
+<label class="done">
+<input data-save="" id="done6" type="checkbox"/>
+      Етап завершено
+     </label>
+</section>
+<section class="stage">
+<h2>
+      Збереження результатів
+     </h2>
+<button id="export-json">
+      Експорт JSON
+     </button>
+<button id="export-md">
+      Експорт Markdown
+     </button>
+<p>
+<label for="import">
+       Імпорт JSON Місії 06
+      </label>
+<input accept=".json,application/json" id="import" type="file"/>
+</p>
+<p id="io-status" role="status">
+</p>
+</section>
+</div>
+</main>
+<footer class="container">
+   NextLab · AI Code Challenge
+  </footer>
+</body>
+</html>
