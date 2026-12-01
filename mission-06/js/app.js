@@ -135,3 +135,9 @@ $('quiz-check').onclick = () => {
   $('quiz-result').textContent = `${correct.filter((answer, i) => $(`q${i}`).value === answer).length}/5`;
 };
 refresh();
+// Reset accordion state on page load
+window.addEventListener('pageshow', () => {
+  document.querySelectorAll('details').forEach((accordion) => {
+    accordion.open = false;
+  });
+});
